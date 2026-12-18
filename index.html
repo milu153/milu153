@@ -73,20 +73,59 @@ const SECTIONS = [
 /* ===== END EDIT AREA ===== */
 
 const main = document.getElementById("main");
+
+function formatRatings(n) {
+  if (n >= 1000) {
+    const k = n / 1000;
+    return (Number.isInteger(k) ? k : k.toFixed(1)) + "k";
+  }
+  return String(n);
+}
+
 SECTIONS.forEach(s => {
   const sec = document.createElement("section");
   sec.innerHTML = `<h2>${s.title}</h2><div class="row"></div>`;
   const row = sec.querySelector(".row");
+
   s.products.forEach(p => {
     const a = document.createElement("a");
-    a.className = "item"; a.href = p.link; a.target = "_blank";
+    a.className = "item";
+    a.href = p.link;
+    a.target = "_blank";
     a.rel = "sponsored noopener nofollow";
+
     const img = document.createElement("img");
-    img.src = p.image; img.alt = p.name; img.loading = "lazy";
-    img.onerror = () => { const d = document.createElement("div"); d.className = "ph"; d.textContent = p.name[0]; img.replaceWith(d); };
-    const t = document.createElement("p"); t.textContent = p.name;
-    a.append(img, t); row.append(a);
+    img.src = p.image;
+    img.alt = p.name;
+    img.loading = "lazy";
+    img.onerror = () => {
+      const d = document.createElement("div");
+      d.className = "ph";
+      d.textContent = p.name[0];
+      img.replaceWith(d);
+    };
+
+    const t = document.createElement("p");
+    t.textContent = p.name;
+    a.append(img, t);
+
+    if (p.rating) {
+      const rating = Number(p.rating);
+      const ratings = Number(p.ratings || 0);
+      const pct = Math.min(100, Math.max(0, (rating / 5) * 100));
+
+      const r = document.createElement("div");
+      r.className = "rating";
+      r.innerHTML = `
+        <span class="stars" style="--pct:${pct}%" aria-label="Rated ${rating} out of 5">★★★★★</span>
+        <span><strong>${rating.toFixed(1)}</strong>${ratings ? ` · ${formatRatings(ratings)} Ratings` : ""}</span>
+      `;
+      a.append(r);
+    }
+
+    row.append(a);
   });
+
   main.append(sec);
 });
 </script>
