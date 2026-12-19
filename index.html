@@ -21,6 +21,9 @@ h2{font-size:15px;margin:0 0 12px}
 .item img,.ph{width:100%;aspect-ratio:3/4;height:auto;object-fit:contain;border-radius:4px;display:block}
 .ph{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#fbcfe8,#c7d2fe);font-size:40px;color:#fff}
 .item p{font-size:13px;margin:8px 0 0;min-height:34px;overflow-wrap:anywhere}
+.rating{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:6px;font-size:12px;color:var(--muted);line-height:1}
+.stars{display:inline-block;font-size:14px;letter-spacing:1px;background:linear-gradient(90deg,#f59e0b var(--pct),#d1d5db var(--pct));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.rating strong{color:var(--text);font-weight:600}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </style>
 </head>
@@ -36,38 +39,182 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
    Each product: name, image (file in /images folder or any image URL), link (your affiliate link) */
 const SECTIONS = [
   { title: "Trending Now", products: [
-    { 
-  name: "Women Floral Embroidered Panelled Kurta with Trousers & Dupatta", 
-  image: "images/Screenshot 2026-12-05 203715.png", 
-  link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy",
-  rating: 4.3,
-  ratings: 17000
+    {
+      name: "Keitra Women Floral Embroidered Panelled Kurta with Trousers & With Dupatta",
+      image: "images/Screenshot 2026-12-05 203715.png",
+      link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy",
+      rating: 4.3,
+      ratings: 17064
     },
-    { name: "Women Floral Embroidered Panelled Kurta with Trousers & Dupatta", image: "images/Screenshot 2026-12-05 203924.png", link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy" },
-    { name: "Women Floral Embroidered Panelled Kurta with Trousers & Dupatta", image: "images/Screenshot 2026-12-05 204045.png", link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy" },
-    { name: "Women Floral Embroidered Panelled Kurta with Trousers & Dupatta", image: "images/Screenshot 2026-12-05 204211.png", link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy" },
-    { name: "Women Floral Embroidered Panelled Kurta with Trousers & Dupatta", image: "images/Screenshot 2026-12-05 205318.png", link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy" },
-    { name: "Women Floral Embroidered Panelled Kurta with Trousers & Dupatta", image: "images/Screenshot 2026-12-05 204439.png", link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy" },
-    { name: "Women Floral Embroidered Panelled Kurta with Trousers & Dupatta", image: "images/Screenshot 2026-12-05 204548.png", link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy" },
-    { name: "Women Floral Embroidered Panelled Kurta with Trousers & Dupatta", image: "images/Screenshot 2026-12-05 204953.png", link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy" },
-    { name: "Women Floral Embroidered Panelled Kurta with Trousers & Dupatta", image: "images/Screenshot 2026-12-05 205136.png", link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy" },
-    { name: "Women Floral Embroidered Panelled Kurta with Trousers & Dupatta", image: "images/Screenshot 2026-12-05 205226.png", link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy" },
-    { name: "Women Floral Embroidered Panelled Kurta with Trousers & Dupatta", image: "images/Floral Embroidered Pure Cotton A-Line Kurta  Trousers-130kb.jpeg", link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy" },
-    { name: "Women Floral Embroidered Panelled Kurta with Trousers & Dupatta", image: "images/Floral Embroidered Regular Pure Cotton Kurta With Patiala  Dupatta-130kb.jpeg", link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy" },
-    { name: "Women Floral Embroidered Panelled Kurta with Trousers & Dupatta", image: "images/Floral Embroidered Sequinned Kurta With Trouser-130kb.jpeg", link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy" },
-    { name: "Women Floral Embroidered Panelled Kurta with Trousers & Dupatta", image: "images/Floral Printed Straight Pure Cotton Kurta with Trousers-130kb.jpeg", link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy" },
-    { name: "Women Floral Embroidered Panelled Kurta with Trousers & Dupatta", image: "images/Floral Printed Sweetheart Neck Anarkali Kurta With Trousers  Dupatta-130kb.jpeg", link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy" },
-    { name: "Women Floral Embroidered Panelled Kurta with Trousers & Dupatta", image: "images/Striped Round Neck Three-Quarter Sleeves Thread Work Kurta with Trousers-130kb.jpeg", link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy" },
-    { name: "Women Floral Embroidered Panelled Kurta with Trousers & Dupatta", image: "images/Women Ethnic Motifs Embroidered Regular Thread Work Kurta with Trousers  With Dupatta-130kb.jpeg", link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy" },
-    { name: "Women Floral Embroidered Panelled Kurta with Trousers & Dupatta", image: "images/Women Ethnic Motifs Embroidered Regular Thread Work Pure Cotton Kurta with Trousers-130kb.jpeg", link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy" },
-    { name: "Women Floral Embroidered Panelled Kurta with Trousers & Dupatta", image: "images/Women Ethnic Motifs Printed Regular Kurta with Trousers-130kb.jpeg", link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy" },
-    { name: "Women Floral Embroidered Panelled Kurta with Trousers & Dupatta", image: "images/Women Floral Cotton Kurta with Farsi salwar  With Dupatta-130kb.jpeg", link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy" },
-    { name: "Women Floral Embroidered Panelled Kurta with Trousers & Dupatta", image: "images/Women Floral Printed Cotton Kurta with Palazzos-130kb.jpeg", link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy" },
-    { name: "Women Floral Embroidered Panelled Kurta with Trousers & Dupatta", image: "images/Women Floral Printed Cotton Kurta with Trousers-130kb.jpeg", link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy" },
-    { name: "Women Floral Embroidered Panelled Kurta with Trousers & Dupatta", image: "images/Women Floral Printed Regular Pure Cotton Kurta with Pyjamas-130kb.jpeg", link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy" },
-    { name: "Women Floral Embroidered Panelled Kurta with Trousers & Dupatta", image: "images/Women Printed Regular Mirror Work Pure Cotton Kurta with Palazzos  With Dupatta-130kb.jpeg", link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy" },
-    { name: "Women Floral Embroidered Panelled Kurta with Trousers & Dupatta", image: "images/Women Straight Kurta Pant Set With Digital Print Dupatta-130kb.jpeg", link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-kurta-with-trousers--with-dupatta/38970157/buy" },
-    /* To add a product, copy the line above and paste it here, then change name, image and link */
+    {
+      name: "KALINI Floral Printed V Neck Anarkali Kurta With Trousers & Dupatta",
+      image: "images/Screenshot 2026-12-05 203924.png",
+      link: "https://www.myntra.com/kurta-sets/kalini/kalini-floral-printed-v-neck-anarkali-kurta-with-trousers--dupatta/35258270/buy",
+      rating: 4.3,
+      ratings: 22549
+    },
+    {
+      name: "KALINI Floral Printed Square Neck Anarkali Kurta With Palazzos & Dupatta",
+      image: "images/Screenshot 2026-12-05 204045.png",
+      link: "https://www.myntra.com/kurta-sets/kalini/kalini-floral-printed-square-neck-anarkali-kurta-with-palazzos--dupatta/37183032/buy",
+      rating: 4.3,
+      ratings: 22549
+    },
+    {
+      name: "Anouk Women Printed Regular Mirror Work Pure Cotton Kurta with Palazzos & With Dupatta",
+      image: "images/Screenshot 2026-12-05 204211.png",
+      link: "https://www.myntra.com/kurta-sets/anouk/anouk-women-printed-regular-mirror-work-pure-cotton-kurta-with-palazzos--with-dupatta/34117630/buy",
+      rating: 4.4,
+      ratings: 19723
+    },
+    {
+      name: "KALINI Ethnic Motifs Yoke Design Straight Embroidered Kurta with Trousers & Dupatta",
+      image: "images/Screenshot 2026-12-05 205318.png",
+      link: "https://www.myntra.com/kurta-sets/kalini/kalini-ethnic-motifs-yoke-design-straight-embroidered-kurta-with-trousers--dupatta/31198426/buy",
+      rating: 4.2,
+      ratings: 13206
+    },
+    {
+      name: "Keitra Women Floral Printed Regular Pure Cotton Kurta with Palazzos",
+      image: "images/Screenshot 2026-12-05 204439.png",
+      link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-printed-regular-pure-cotton-kurta-with-palazzos/39032685/buy",
+      rating: 4.5,
+      ratings: 25051
+    },
+    {
+      name: "FLOWERVELLY Women Printed Kurta with Pyjamas",
+      image: "images/Screenshot 2026-12-05 204548.png",
+      link: "https://www.myntra.com/kurta-sets/flowervelly/flowervelly-women-printed-kurta-with-pyjamas/37672051/buy",
+      rating: 4.6,
+      ratings: 22830
+    },
+    {
+      name: "GoSriKi Ethnic Motifs Yoke Design Gotta Patti Kurta With Trousers & Dupatta",
+      image: "images/Screenshot 2026-12-05 204953.png",
+      link: "https://www.myntra.com/kurta-sets/gosriki/gosriki-ethnic-motifs-yoke-design-gotta-patti-kurta-with-trousers--dupatta/25260156/buy",
+      rating: 4.2,
+      ratings: 36623
+    },
+    {
+      name: "Janasya Women's Lavender Silk Blend Embellished Kurta with Pant and Dupatta",
+      image: "images/Screenshot 2026-12-05 205136.png",
+      link: "https://www.myntra.com/kurta-sets/janasya/janasya-womens-lavender-silk-blend-embellished-kurta-with-pant-and-dupatta/30251611/buy",
+      rating: 4.2,
+      ratings: 11431
+    },
+    {
+      name: "Keitra Women Floral Embroidered Panelled Thread Work Kurta with Trousers & With Dupatta",
+      image: "images/Screenshot 2026-12-05 205226.png",
+      link: "https://www.myntra.com/kurta-sets/keitra/keitra-women-floral-embroidered-panelled-thread-work-kurta-with-trousers--with-dupatta/38970158/buy",
+      rating: 4.3,
+      ratings: 17064
+    },
+    {
+      name: "Sangria Floral Embroidered Pure Cotton A-Line Kurta & Trousers",
+      image: "images/Floral Embroidered Pure Cotton A-Line Kurta  Trousers-130kb.jpeg",
+      link: "https://www.myntra.com/kurta-sets/sangria/sangria-floral-embroidered-pure-cotton-a-line-kurta--trousers/37743045/buy",
+      rating: 4.4,
+      ratings: 7720
+    },
+    {
+      name: "KALINI Floral Embroidered Regular Pure Cotton Kurta With Patiala & Dupatta",
+      image: "images/Floral Embroidered Regular Pure Cotton Kurta With Patiala  Dupatta-130kb.jpeg",
+      link: "https://www.myntra.com/kurta-sets/kalini/kalini-floral-embroidered-regular-pure-cotton-kurta-with-patiala--dupatta/25188234/buy",
+      rating: 4.0,
+      ratings: 7525
+    },
+    {
+      name: "KALINI Women Ethnic Motifs Embroidered Sequinned Regular Kurta with Trousers",
+      image: "images/Floral Embroidered Sequinned Kurta With Trouser-130kb.jpeg",
+      link: "https://www.myntra.com/kurta-sets/kalini/kalini-women-ethnic-motifs-embroidered-sequinned-regular-kurta-with-trousers/37360633/buy",
+      rating: 4.4,
+      ratings: 36
+    },
+    {
+      name: "Stitch up thread Women Ethnic Motifs Printed Regular Sequinned Pure Cotton Kurta with Salwar",
+      image: "images/Floral Printed Straight Pure Cotton Kurta with Trousers-130kb.jpeg",
+      link: "https://www.myntra.com/kurta-sets/stitchupthread/stitch-up-thread-women-ethnic-motifs-printed-regular-sequinned-pure-cotton-kurta-with-salwar/32031309/buy",
+      rating: 4.0,
+      ratings: 67
+    },
+    {
+      name: "GoSriKi Women Floral Printed Anarkali Kurta with Palazzo & Dupatta",
+      image: "images/Floral Printed Sweetheart Neck Anarkali Kurta With Trousers  Dupatta-130kb.jpeg",
+      link: "https://www.myntra.com/kurta-sets/gosriki/gosriki-women-floral-printed-anarkali-kurta-with-palazzo--dupatta/35467290/buy",
+      rating: 4.1,
+      ratings: 5336
+    },
+    {
+      name: "KALINI Striped Round Neck Three-Quarter Sleeves Thread Work Kurta with Trousers",
+      image: "images/Striped Round Neck Three-Quarter Sleeves Thread Work Kurta with Trousers-130kb.jpeg",
+      link: "https://www.myntra.com/kurta-sets/kalini/kalini-striped-round-neck-three-quarter-sleeves-thread-work-kurta-with-trousers/27751618/buy",
+      rating: 4.3,
+      ratings: 15601
+    },
+    {
+      name: "Anouk Women Ethnic Motifs Embroidered Regular Thread Work Kurta with Trousers & With Dupatta",
+      image: "images/Women Ethnic Motifs Embroidered Regular Thread Work Kurta with Trousers  With Dupatta-130kb.jpeg",
+      link: "https://www.myntra.com/kurta-sets/anouk/anouk-women-ethnic-motifs-embroidered-regular-thread-work-kurta-with-trousers--with-dupatta/43348382/buy",
+      rating: 4.2,
+      ratings: 56
+    },
+    {
+      name: "Sangria Women Ethnic Motifs Embroidered Regular Thread Work Pure Cotton Kurta with Trousers",
+      image: "images/Women Ethnic Motifs Embroidered Regular Thread Work Pure Cotton Kurta with Trousers-130kb.jpeg",
+      link: "https://www.myntra.com/kurta-sets/sangria/sangria-women-ethnic-motifs-embroidered-regular-thread-work-pure-cotton-kurta-with-trousers/47394264/buy",
+      rating: 4.4,
+      ratings: 7720
+    },
+    {
+      name: "Tabeedah Women Ethnic Motifs Printed Regular Kurta with Trousers",
+      image: "images/Women Ethnic Motifs Printed Regular Kurta with Trousers-130kb.jpeg",
+      link: "https://www.myntra.com/kurta-sets/tabeedah/tabeedah-women-ethnic-motifs-printed-regular-kurta-with-trousers/38220282/buy",
+      rating: 4.5,
+      ratings: 1578
+    },
+    {
+      name: "KALINI Women Floral Cotton Kurta with Farsi salwar & With Dupatta",
+      image: "images/Women Floral Cotton Kurta with Farsi salwar  With Dupatta-130kb.jpeg",
+      link: "https://www.myntra.com/kurta-sets/kalini/kalini-women-floral-cotton-kurta-with-farsi-salwar--with-dupatta/46430905/buy",
+      rating: 4.0,
+      ratings: 2869
+    },
+    {
+      name: "PHYSIL Women Floral Printed Cotton Kurta with Palazzos",
+      image: "images/Women Floral Printed Cotton Kurta with Palazzos-130kb.jpeg",
+      link: "https://www.myntra.com/kurta-sets/physil/physil-women-floral-printed-cotton-kurta-with-palazzos/36626600/buy",
+      rating: 4.2,
+      ratings: 1134
+    },
+    {
+      name: "PHYSIL Women Floral Printed Cotton Kurta with Trousers",
+      image: "images/Women Floral Printed Cotton Kurta with Trousers-130kb.jpeg",
+      link: "https://www.myntra.com/kurta-sets/physil/physil-women-floral-printed-cotton-kurta-with-trousers/36924738/buy",
+      rating: 4.3,
+      ratings: 2799
+    },
+    {
+      name: "BKApparels Women Floral Printed Regular Pure Cotton Kurta with Pyjamas",
+      image: "images/Women Floral Printed Regular Pure Cotton Kurta with Pyjamas-130kb.jpeg",
+      link: "https://www.myntra.com/kurta-sets/bkapparels/bkapparels-women-floral-printed-regular-pure-cotton-kurta-with-pyjamas/35357032/buy",
+      rating: 4.3,
+      ratings: 19016
+    },
+    {
+      name: "Shree Ramkrishna Fab Women Ethnic Motifs Printed Regular Pure Cotton Kurta with Trousers & With Dupatta",
+      image: "images/Women Printed Regular Mirror Work Pure Cotton Kurta with Palazzos  With Dupatta-130kb.jpeg",
+      link: "https://www.myntra.com/kurta-sets/shreeramkrishnafab/shree-ramkrishna-fab-women-ethnic-motifs-printed-regular-pure-cotton-kurta-with-trousers--with-dupatta/45389817/buy",
+      rating: 3.4,
+      ratings: 52
+    },
+    {
+      name: "Kalini Women Straight Kurta Pant Set With Digital Print Dupatta",
+      image: "images/Women Straight Kurta Pant Set With Digital Print Dupatta-130kb.jpeg",
+      link: "https://www.myntra.com/kurta-sets/kalini/kalini-women-straight-kurta-pant-set-with-digital-print-dupatta/29524818/buy",
+      rating: 4.1,
+      ratings: 14218
+    }
+    /* To add a product, copy the block above and paste it here, then change name, image, link, rating and ratings */
   ]},
 ];
 /* ===== END EDIT AREA ===== */
@@ -117,8 +264,8 @@ SECTIONS.forEach(s => {
       const r = document.createElement("div");
       r.className = "rating";
       r.innerHTML = `
-        <span class="stars" style="--pct:${pct}%" aria-label="Rated ${rating} out of 5">★★★★★</span>
-        <span><strong>${rating.toFixed(1)}</strong>${ratings ? ` · ${formatRatings(ratings)} Ratings` : ""}</span>
+        <span class="stars" style="--pct:${pct}%" aria-label="Rated ${rating} out of 5">â˜…â˜…â˜…â˜…â˜…</span>
+        <span><strong>${rating.toFixed(1)}</strong>${ratings ? ` Â· ${formatRatings(ratings)} Ratings` : ""}</span>
       `;
       a.append(r);
     }
