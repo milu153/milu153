@@ -264,8 +264,8 @@ SECTIONS.forEach(s => {
       const r = document.createElement("div");
       r.className = "rating";
       r.innerHTML = `
-        <span class="stars" style="--pct:${pct}%" aria-label="Rated ${rating} out of 5">â˜…â˜…â˜…â˜…â˜…</span>
-        <span><strong>${rating.toFixed(1)}</strong>${ratings ? ` Â· ${formatRatings(ratings)} Ratings` : ""}</span>
+        <span class="stars" style="--pct:${pct}%" aria-label="Rated ${rating} out of 5">★★★★★</span>
+        <span><strong>${rating.toFixed(1)}</strong>${ratings ? ` · ${formatRatings(ratings)} Ratings` : ""}</span>
       `;
       a.append(r);
     }
